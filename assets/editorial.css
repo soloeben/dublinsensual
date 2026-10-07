@@ -310,7 +310,7 @@ h1, h2, h3, p { margin-top: 0; }
 .schedule-table { width: 100%; min-width: 42rem; border-collapse: collapse; }
 .schedule-table th { padding: .8rem 1rem; border-bottom: 1px solid var(--line); color: var(--cream-dim); font-size: .68rem; letter-spacing: .12em; text-align: left; text-transform: uppercase; }
 .schedule-table td { padding: 1.15rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-.schedule-table td:first-child { width: 7rem; color: var(--orange); font-family: var(--display); font-size: 1.55rem; letter-spacing: .02em; }
+.schedule-table td:first-child { width: 7rem; color: var(--orange); font-family: var(--display); font-size: 1.55rem; letter-spacing: .02em; white-space: nowrap; }
 
 /* Tickets */
 .ticket-source { display: grid; padding-block: clamp(2rem, 5vw, 4rem); border-top: 1px solid var(--line); grid-template-columns: minmax(10rem,.5fr) 1fr; gap: clamp(1.5rem, 5vw, 5rem); }
