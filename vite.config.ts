@@ -21,6 +21,7 @@ export default defineConfig({
             sponsorship: path.resolve(__dirname, 'sponsorship.html'),
             guestDancers: path.resolve(__dirname, 'guest-dancers.html'),
             model: path.resolve(__dirname, 'model.html'),
+            festivalSurvey: path.resolve(__dirname, 'festival-survey.html'),
           },
         },
       },
