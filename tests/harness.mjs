@@ -6,7 +6,10 @@ import crypto from 'node:crypto';
 export function makeBackend(existingSheets = {}, opts = {}) {
   const sheets = { ...existingSheets };
   const mkSheet = () => ({ rows: [], getLastRow() { return this.rows.length; }, appendRow(r) { this.rows.push(r); }, setFrozenRows() {},
-    getRange(r, c, nr, nc) { const rows = this.rows; return { getValues: () => rows.slice(r - 1, r - 1 + nr).map(x => x.slice(c - 1, c - 1 + nc)) }; } });
+    getMaxColumns() { return 26; }, insertColumnsAfter() {},
+    getRange(r, c, nr, nc) { const rows = this.rows; return {
+      getValues: () => rows.slice(r - 1, r - 1 + nr).map(x => Array.from({ length: nc }, (_, k) => x[c - 1 + k] ?? '')),
+      setValues: v => v.forEach((vals, i) => vals.forEach((val, k) => { (rows[r - 1 + i] = rows[r - 1 + i] || [])[c - 1 + k] = val; })) }; } });
   const cache = {}; const mail = []; let quota = opts.quota ?? 100; let uuid = 0;
   const ctx = {
     console, Date, Math, JSON, Number, isFinite, Array,

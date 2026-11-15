@@ -14,8 +14,9 @@ test('payload captured from the live page is accepted and mapped to the right co
   assert.deepEqual({ ...rec, Timestamp: 'x', EmailKey: 'k' }, {
     Timestamp: 'x', SubmissionId: captured.submissionId, SchemaVersion: 'v2', Q1_Location: 'dublin', Q2_Interest: 'yes_probably',
     Q3_StayPlan: 'travel_home', Q4_RoomChoice: 'n/a', Q5_SharingComfort: 'n/a', Q6_Affordability: 'n/a',
-    Q7_TopThreeValues: 'social_dancing|shows|djs', Q8_SingleTopPriority: 'intl_dancers', Q9_PassBudget: '100_129',
+    Q7_TopThreeValues: 'social_dancing|djs', Q8_SingleTopPriority: 'intl_dancers', Q9_PassBudget: '100_129',
     Q10_TotalWeekendBudget: '300_349', Q11_TravelIfNotStaying: 'shuttle', Q12_FebruaryTiming: 'yes', Q13_BookingIntent: 'somewhat',
-    Q14_BiggestConcern: 'travel', Q15_Feedback: 'More bootcamps', Q16_Email: captured.email, Q16_EmailConsent: 'yes',
+    Q14_BiggestConcern: 'travel',
+    Q14b_GuestDancer1_Instagram: 'https://www.instagram.com/alpha.one/', Q14b_GuestDancer2_Instagram: '', Q14b_GuestDancer3_Instagram: 'https://www.instagram.com/gamma_3/', Q15_Feedback: 'More bootcamps', Q16_Email: captured.email, Q16_EmailConsent: 'yes',
     Source: '', ElapsedMs: captured.elapsedMs, EmailKey: 'k' });
 });

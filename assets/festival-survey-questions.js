@@ -22,10 +22,10 @@ export const QUESTIONS = [
     options: [['social_quality', 'Quality of social dancing'], ['intl_dancers', 'International guest/social dancers'], ['famous_artists', 'Famous instructors and artists'], ['workshops', 'Quality of workshops'], ['music', 'Music and DJs'], ['shows', 'Shows and entertainment'], ['hotel', 'The overall hotel experience'], ['price', 'Affordable price']] },
   { id: 'pass_budget', type: 'radio', label: 'How much would you realistically pay for a full festival pass, excluding accommodation?',
     hint: 'These are research brackets, not actual ticket prices.',
-    options: [['u70', 'Under €70'], ['70_99', '€70–€99'], ['100_129', '€100–€129'], ['130_159', '€130–€159'], ['160_199', '€160–€199'], ['200_plus', '€200 or more'], ['no_pass', 'I would not buy a full festival pass']] },
+    options: [['70_99', '€70–€99'], ['100_129', '€100–€129'], ['130_159', '€130–€159'], ['160_199', '€160–€199'], ['no_pass', 'I would not buy a full festival pass']] },
   { id: 'total_budget', type: 'radio', label: 'What is the maximum you would realistically spend for the entire weekend, including your festival pass and accommodation?',
     hint: 'Travel, lunch and dinner are not included.',
-    options: [['u200', 'Under €200'], ['200_249', '€200–€249'], ['250_299', '€250–€299'], ['300_349', '€300–€349'], ['350_399', '€350–€399'], ['400_449', '€400–€449'], ['450_499', '€450–€499'], ['500_plus', '€500 or more'], ['no_accom', 'I would not purchase accommodation']] },
+    options: [['200_249', '€200–€249'], ['250_299', '€250–€299'], ['300_349', '€300–€349'], ['350_399', '€350–€399'], ['400_449', '€400–€449'], ['450_499', '€450–€499'], ['500_plus', '€500 or more'], ['no_accom', 'I would not purchase accommodation']] },
   { id: 'travel', type: 'radio', label: 'If you did not stay at the hotel, how would you prefer to travel to the festival?',
     options: [['drive', 'Drive myself'], ['friends', 'Travel with friends'], ['shuttle', 'Use an organised shuttle from Dublin'], ['public', 'Use public transport'], ['hotel', 'I would stay at the hotel'], ['not_attend', 'I would not attend'], ['unsure', 'Not sure']] },
   { id: 'timing', type: 'radio', label: 'Would February 2028 be a suitable time for you to attend?',
@@ -34,6 +34,9 @@ export const QUESTIONS = [
     options: [['very_likely', 'Very likely — I would seriously consider booking.'], ['somewhat', 'Somewhat likely — I would need more details.'], ['undecided', 'Undecided'], ['unlikely', 'Unlikely'], ['no', 'Definitely would not book']] },
   { id: 'concern', type: 'radio', label: 'What would be the biggest reason you might decide not to attend?',
     options: [['cost', 'Overall cost'], ['accom_cost', 'Accommodation cost'], ['travel', 'Travelling to Meath'], ['dates', 'Festival dates'], ['guest_quality', 'Quality of the guest dancers'], ['instructor_quality', 'Quality of instructors'], ['no_overnight', 'Not wanting to stay overnight'], ['other', 'Other']] },
+  { id: 'guests', type: 'urls', optional: true, label: 'Which international guest dancers would you love to see at our festival?',
+    hint: 'Suggest up to three dancers by sharing their Instagram profile links.',
+    fields: [['guest1', 'Guest dancer 1 — Instagram URL'], ['guest2', 'Guest dancer 2 — Instagram URL'], ['guest3', 'Guest dancer 3 — Instagram URL']] },
   { id: 'feedback', type: 'text', optional: true, max: 400, label: 'What else would you like to see at this festival? (optional)' },
 ];
 
@@ -51,4 +54,17 @@ export function applies(id, a) {
     case 'total_budget': return stay !== 'not_attend';
     default: return true;
   }
+}
+
+// Instagram profile links. Returns the cleaned link (https://www.instagram.com/<handle>/) or null if it is not a profile URL.
+// Accepts instagram.com/<handle> with or without https://, www., a trailing slash or a ?query. apps-script/Code.gs mirrors this
+// and tests/survey.test.mjs checks the two agree.
+const IG_RESERVED = ['p', 'reel', 'reels', 'explore', 'stories', 'accounts', 'tv', 'direct', 'about', 'legal', 'privacy', 'developer', 'web', 'directory'];
+export function normaliseInstagram(value) {
+  if (typeof value !== 'string') return null;
+  const m = /^(?:https?:\/\/)?(?:www\.)?instagram\.com\/([A-Za-z0-9._]{1,30})\/?(?:[?#]\S*)?$/i.exec(value.trim());
+  if (!m) return null;
+  const handle = m[1].toLowerCase();
+  if (IG_RESERVED.includes(handle) || /^\.|\.\.|\.$/.test(handle)) return null;
+  return 'https://www.instagram.com/' + handle + '/';
 }

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import { QUESTIONS, applies } from '../assets/festival-survey-questions.js';
+import { QUESTIONS, applies, normaliseInstagram } from '../assets/festival-survey-questions.js';
 import { makeBackend } from './harness.mjs';
 
 const first = q => q.options[0][0];
@@ -10,7 +10,7 @@ const first = q => q.options[0][0];
 function payloadFor(email, token, overrides = {}, id = 'sub-' + Math.random().toString(16).slice(2) + 'abcdef') {
   const a = {};
   for (const q of QUESTIONS) {
-    if (q.type === 'text') continue;
+    if (q.type === 'text' || q.type === 'urls') continue;
     if (overrides[q.id] !== undefined) a[q.id] = overrides[q.id];
     else if (applies(q.id, a)) a[q.id] = q.type === 'multi' ? [first(q)] : first(q);
     if (!applies(q.id, a)) delete a[q.id];
@@ -38,7 +38,7 @@ test('every question has a column; headers and fields are unique', () => {
   const cols = JSON.parse(JSON.stringify(vm.runInContext('COLUMNS', ctx)));
   assert.equal(new Set(cols.map(c => c[0])).size, cols.length);
   assert.equal(new Set(cols.map(c => c[1])).size, cols.length);
-  for (const q of QUESTIONS) assert.ok(cols.some(c => c[1] === q.id), 'no column for ' + q.id);
+  for (const q of QUESTIONS) for (const id of (q.type === 'urls' ? q.fields.map(f => f[0]) : [q.id])) assert.ok(cols.some(c => c[1] === id), 'no column for ' + id);
 });
 
 test('new email: code is emailed, correct code gives a token, survey saves in the right columns', () => {
@@ -161,4 +161,63 @@ test('never overwrites existing data: other tabs untouched, mismatched headers r
   const c = makeBackend({ Responses: old });
   assert.equal(c.post({ action: 'start', email: E }).status, 'code_sent');
   assert.equal(old.rows.length, 2);
+});
+
+test('removed budget options are gone; remaining options unchanged', () => {
+  const opts = id => QUESTIONS.find(q => q.id === id).options.map(o => o[0]);
+  assert.deepEqual(opts('pass_budget'), ['70_99', '100_129', '130_159', '160_199', 'no_pass']);
+  assert.deepEqual(opts('total_budget'), ['200_249', '250_299', '300_349', '350_399', '400_449', '450_499', '500_plus', 'no_accom']);
+  const { post, verifyEmail } = makeBackend();
+  const token = verifyEmail(E);
+  for (const [k, v] of [['pass_budget', 'u70'], ['pass_budget', '200_plus'], ['total_budget', 'u200']])
+    assert.equal(post(payloadFor(E, token, { [k]: v })).message, 'bad-' + k);
+});
+
+test('instagram link rules agree between page and backend', () => {
+  const { ctx } = makeBackend();
+  const cases = ['https://www.instagram.com/some.dancer/', 'http://instagram.com/Some_Dancer', 'instagram.com/abc', 'www.instagram.com/abc/?igsh=xyz', '  https://instagram.com/abc  ',
+    'https://instagram.com/p/XYZ123/', 'https://instagram.com/reel/abc', 'https://instagram.com/', 'https://instagram.com/a b', 'https://evil.com/instagram.com/abc', 'https://instagram.com.evil.com/abc',
+    'https://instagram.com/abc/followers', '@abc', 'abc', '', 'javascript:alert(1)', 'https://instagram.com/' + 'a'.repeat(31), 'https://instagram.com/.abc', 'https://instagram.com/a..b', 'https://twitter.com/abc'];
+  for (const c of cases) assert.equal(ctx.normaliseInstagram_(c), normaliseInstagram(c), JSON.stringify(c));
+  assert.equal(normaliseInstagram('  instagram.com/Some.Dancer?utm=1 '), 'https://www.instagram.com/some.dancer/');
+  assert.equal(normaliseInstagram('https://instagram.com/p/XYZ/'), null);
+  assert.equal(normaliseInstagram('https://instagram.com.evil.com/abc'), null);
+});
+
+test('guest dancer suggestions: optional, trimmed, validated, no repeats, saved in their own columns', () => {
+  const { post, sheets, verifyEmail } = makeBackend();
+  const token = verifyEmail(E);
+  // none given
+  let p = payloadFor(E, token, {}, 'guest-none-1234'); assert.equal(post(p).status, 'ok');
+  let r = rec(sheets, 1);
+  assert.equal(r.Q14b_GuestDancer1_Instagram, ''); assert.equal(r.Q14b_GuestDancer2_Instagram, ''); assert.equal(r.Q14b_GuestDancer3_Instagram, '');
+  // each failure on a fresh email
+  const bad = (extra, msg, n) => { const e = `b${n}@example.ie`; const t = verifyEmail(e); assert.equal(post({ ...payloadFor(e, t), ...extra }).message, msg); };
+  bad({ guest1: 'not a url' }, 'bad-guest1', 1);
+  bad({ guest2: 'https://instagram.com/p/XYZ/' }, 'bad-guest2', 2);
+  bad({ guest3: 'https://twitter.com/abc' }, 'bad-guest3', 3);
+  bad({ guest1: 42 }, 'bad-guest1', 4);
+  bad({ guest1: 'instagram.com/abc', guest2: 'https://www.instagram.com/ABC/?x=1' }, 'duplicate-guest2', 5);
+  bad({ guest1: 'instagram.com/abc', guest3: 'https://instagram.com/abc' }, 'duplicate-guest3', 6);
+  assert.equal(sheets.Responses_v2.rows.length, 2); // nothing saved by the rejected ones
+  // one, two and three valid, with whitespace
+  const e2 = 'two@example.ie'; const t2 = verifyEmail(e2);
+  assert.equal(post({ ...payloadFor(e2, t2), guest1: '  https://instagram.com/Alpha.One  ', guest3: 'instagram.com/gamma_3', consent: false }).status, 'ok');
+  r = rec(sheets, 2);
+  assert.equal(r.Q14b_GuestDancer1_Instagram, 'https://www.instagram.com/alpha.one/'); assert.equal(r.Q14b_GuestDancer2_Instagram, ''); assert.equal(r.Q14b_GuestDancer3_Instagram, 'https://www.instagram.com/gamma_3/');
+});
+
+test('existing sheet with the original 23 headers keeps all rows; new headers are added to the right', () => {
+  const { mkSheet, ctx } = makeBackend();
+  const headers = JSON.parse(JSON.stringify(vm.runInContext('COLUMNS', ctx))).map(c => c[0]);
+  const old = mkSheet();
+  old.rows = [headers.slice(0, 23), ['t', 'old-row-1', ...Array(20).fill('x')]];
+  const snapshot = JSON.stringify(old.rows[1]);
+  const b = makeBackend({ Responses_v2: old });
+  const token = b.verifyEmail(E);
+  assert.equal(b.post(payloadFor(E, token)).status, 'ok');
+  assert.deepEqual(old.rows[0], headers);
+  assert.equal(JSON.stringify(old.rows[1]), snapshot);
+  assert.equal(old.rows.length, 3);
+  assert.equal(old.rows[2].length, headers.length);
 });

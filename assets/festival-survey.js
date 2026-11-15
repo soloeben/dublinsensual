@@ -1,6 +1,6 @@
 // Festival concept survey. Questions and skip rules live in festival-survey-questions.js.
 // Flow: email -> (already responded? thank you) -> emailed 6-digit code -> survey -> submit with the verified-email token.
-import { QUESTIONS, applies } from './festival-survey-questions.js';
+import { QUESTIONS, applies, normaliseInstagram } from './festival-survey-questions.js';
 
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxtQDnPW9xzWm0aYZjt0m8d2gW0o55EH1U1I2JSXUc4o9Oq4iVBUW7HzTyi6aRrZV1c/exec';
 const SCHEMA = 'v2';
@@ -141,6 +141,9 @@ if (form) {
       const multi = q.type === 'multi';
       wrap.innerHTML = `<legend>${num}${esc(q.label)}</legend>${hint}<div class="fs-opts">${q.options.map(([v, t, tag]) =>
         `<label class="fs-opt${multi ? ' fs-opt--multi' : ''}"><input type="${multi ? 'checkbox' : 'radio'}" name="${q.id}" value="${v}"><span>${esc(t)}</span>${tag ? `<span class="fs-opt__tag">${esc(tag)}</span>` : ''}</label>`).join('')}</div>${multi ? '<p class="fs-count" data-count></p>' : ''}`;
+    } else if (q.type === 'urls') {
+      wrap.innerHTML = `<legend>${esc(q.label)}</legend>${hint}<div class="fs-guests">${q.fields.map(([f, t]) =>
+        `<div class="fs-guest"><label for="f-${f}">${esc(t)}</label><input class="fs-input" type="text" id="f-${f}" name="${f}" data-guest inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="https://www.instagram.com/username"></div>`).join('')}</div>`;
     } else {
       wrap.innerHTML = `<label class="fs-q__label" for="f-${q.id}">${esc(q.label)}</label><textarea class="fs-textarea" id="f-${q.id}" name="${q.id}" maxlength="${q.max}" rows="3"></textarea>`;
     }
@@ -168,7 +171,8 @@ if (form) {
           label.classList.toggle('is-disabled', lock);
         });
         if (q.type === 'multi') wrap.querySelector('[data-count]').textContent = `${chosen.length} of ${q.max} chosen`;
-      } else wrap.querySelector('textarea').value = answers[q.id] || '';
+      } else if (q.type === 'urls') q.fields.forEach(([f]) => { const i = wrap.querySelector(`[name="${f}"]`); if (document.activeElement !== i) i.value = answers[f] || ''; });
+      else wrap.querySelector('textarea').value = answers[q.id] || '';
     });
     form.elements.consent.checked = !!answers.consent;
   };
@@ -205,7 +209,10 @@ if (form) {
     const t = event.target;
     if (!(t instanceof HTMLInputElement) && !(t instanceof HTMLTextAreaElement)) return;
     if (t.name === 'consent') answers.consent = t.checked;
-    else {
+    else if (t.hasAttribute('data-guest')) {
+      answers[t.name] = t.value.trim(); if (!answers[t.name]) delete answers[t.name];
+      clearError(el.guests);
+    } else {
       const q = QUESTIONS.find(x => x.id === t.name);
       if (!q) return;
       if (q.type === 'radio') answers[q.id] = t.value;
@@ -221,7 +228,7 @@ if (form) {
   });
   form.addEventListener('input', event => {
     const t = event.target;
-    if (t instanceof HTMLTextAreaElement) { answers[t.name] = t.value; saveDraft(); }
+    if (t instanceof HTMLTextAreaElement || t.hasAttribute?.('data-guest')) { answers[t.name] = t.value; saveDraft(); }
   });
   form.addEventListener('focusin', e => e.target.closest?.('.fs-opt')?.classList.add('is-focus'));
   form.addEventListener('focusout', e => e.target.closest?.('.fs-opt')?.classList.remove('is-focus'));
@@ -237,6 +244,21 @@ if (form) {
         first = first || el[q.id];
       }
     });
+    const gq = QUESTIONS.find(q => q.type === 'urls');
+    if (gq) {
+      const seen = new Set(); let badInput = null, msg = '';
+      gq.fields.forEach(([f, t], i) => {
+        const input = el[gq.id].querySelector(`[name="${f}"]`);
+        input.removeAttribute('aria-invalid');
+        const raw = (answers[f] || '').trim();
+        if (!raw || badInput) return;
+        const link = normaliseInstagram(raw);
+        if (!link) { badInput = input; msg = `Guest dancer ${i + 1}: please paste an Instagram profile link, like https://www.instagram.com/username (or leave it blank).`; }
+        else if (seen.has(link)) { badInput = input; msg = `Guest dancer ${i + 1} is the same profile as an earlier suggestion. Please suggest a different dancer or leave it blank.`; }
+        else seen.add(link);
+      });
+      if (badInput) { badInput.setAttribute('aria-invalid', 'true'); showError(el[gq.id], msg); first = first || el[gq.id]; }
+    }
     if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return !first;
   };
@@ -277,6 +299,7 @@ if (form) {
     const payload = { schema: SCHEMA, submissionId: id, email: session.email, token: session.token, elapsedMs: Math.max(Date.now() - formShownAt, 8000), source: params.get('src') || '' };
     QUESTIONS.forEach(q => {
       if (!visible(q)) return; // skipped questions are simply absent; the server records "n/a"
+      if (q.type === 'urls') { q.fields.forEach(([f]) => { payload[f] = normaliseInstagram(answers[f] || '') || ''; }); return; }
       const v = answers[q.id];
       payload[q.id] = q.type === 'multi' ? (v || []) : (v || '');
     });

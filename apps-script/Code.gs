@@ -9,6 +9,7 @@
 
 var SHEET_NAME = 'Responses_v2';
 var SCHEMA_VERSION = 'v2';
+var CODE_VERSION = 'guest-dancers-2026-11-15';   // shown by opening the /exec URL, to prove which code is deployed
 var MAX_BODY = 6000;           // bytes; real submissions are about 1 KB
 var MAX_PER_MINUTE = 90;       // global cap across start/verify/submit calls
 var CODE_TTL_S = 600;          // emailed code valid for 10 minutes
@@ -29,14 +30,16 @@ var ENUMS = {
   afford: ['reasonable', 'only_sharing', 'depends_lineup', 'too_expensive', 'no_overnight'],
   important: ['social_dancing', 'intl_dancers', 'dance_artists', 'instructors', 'workshops', 'shows', 'djs', 'connections', 'hotel_atmosphere', 'price'],
   priority: ['social_quality', 'intl_dancers', 'famous_artists', 'workshops', 'music', 'shows', 'hotel', 'price'],
-  pass_budget: ['u70', '70_99', '100_129', '130_159', '160_199', '200_plus', 'no_pass'],
-  total_budget: ['u200', '200_249', '250_299', '300_349', '350_399', '400_449', '450_499', '500_plus', 'no_accom'],
+  pass_budget: ['70_99', '100_129', '130_159', '160_199', 'no_pass'],
+  total_budget: ['200_249', '250_299', '300_349', '350_399', '400_449', '450_499', '500_plus', 'no_accom'],
   travel: ['drive', 'friends', 'shuttle', 'public', 'hotel', 'not_attend', 'unsure'],
   timing: ['yes', 'probably', 'unsure', 'probably_not', 'no'],
   booking: ['very_likely', 'somewhat', 'undecided', 'unlikely', 'no'],
   concern: ['cost', 'accom_cost', 'travel', 'dates', 'guest_quality', 'instructor_quality', 'no_overnight', 'other']
 };
 var MULTI_MAX = { important: 3 };
+var GUEST_FIELDS = ['guest1', 'guest2', 'guest3'];   // optional Instagram profile links
+var IG_RESERVED = ['p', 'reel', 'reels', 'explore', 'stories', 'accounts', 'tv', 'direct', 'about', 'legal', 'privacy', 'developer', 'web', 'directory'];
 
 // One entry per sheet column, in order. Rows are built from this list, so a column can never receive another's value.
 var COLUMNS = [
@@ -46,8 +49,11 @@ var COLUMNS = [
   ['Q8_SingleTopPriority', 'priority'], ['Q9_PassBudget', 'pass_budget'], ['Q10_TotalWeekendBudget', 'total_budget'],
   ['Q11_TravelIfNotStaying', 'travel'], ['Q12_FebruaryTiming', 'timing'], ['Q13_BookingIntent', 'booking'],
   ['Q14_BiggestConcern', 'concern'], ['Q15_Feedback', 'feedback'], ['Q16_Email', 'email'],
-  ['Q16_EmailConsent', 'consent'], ['Source', 'source'], ['ElapsedMs', 'elapsedMs'], ['EmailKey', 'emailKey']
+  ['Q16_EmailConsent', 'consent'], ['Source', 'source'], ['ElapsedMs', 'elapsedMs'], ['EmailKey', 'emailKey'],
+  // Added after the first rows existed: appended at the end so older rows and columns keep their places.
+  ['Q14b_GuestDancer1_Instagram', 'guest1'], ['Q14b_GuestDancer2_Instagram', 'guest2'], ['Q14b_GuestDancer3_Instagram', 'guest3']
 ];
+var BASE_COLUMNS = 23;   // columns that existed before the guest-dancer question
 
 // Skip rules. Mirrors applies() in assets/festival-survey-questions.js.
 function applies_(id, a) {
@@ -194,7 +200,7 @@ function authorize() {
 }
 
 // Visiting the URL in a browser just confirms the script is live. Reveals nothing.
-function doGet() { return reply_('ok', 'survey-endpoint-live'); }
+function doGet() { return reply_('ok', 'survey-endpoint-live ' + CODE_VERSION); }
 
 function validate_(d, email, emailKey) {
   var out = { timestamp: new Date() };
@@ -232,6 +238,19 @@ function validate_(d, email, emailKey) {
     out[key] = answers[key];
   }
 
+  // Optional guest-dancer suggestions. Blank is fine; anything entered must be an Instagram profile link; no repeats.
+  var seenGuests = {};
+  for (var g = 0; g < GUEST_FIELDS.length; g++) {
+    var gv = d[GUEST_FIELDS[g]];
+    if (gv === undefined || gv === null || gv === '') { out[GUEST_FIELDS[g]] = ''; continue; }
+    if (typeof gv !== 'string' || gv.length > 200) return 'bad-' + GUEST_FIELDS[g];
+    var link = normaliseInstagram_(gv);
+    if (!link) return 'bad-' + GUEST_FIELDS[g];
+    if (seenGuests[link]) return 'duplicate-' + GUEST_FIELDS[g];
+    seenGuests[link] = true;
+    out[GUEST_FIELDS[g]] = link;
+  }
+
   out.feedback = cleanText_(d.feedback, 400);
   out.source = cleanText_(d.source, 40);
 
@@ -241,6 +260,16 @@ function validate_(d, email, emailKey) {
   if (d.consent === true) { out.email = neutralise_(email); out.consent = 'yes'; }
   else { out.email = ''; out.consent = ''; }
   return out;
+}
+
+// Mirrors normaliseInstagram() in assets/festival-survey-questions.js.
+function normaliseInstagram_(value) {
+  if (typeof value !== 'string') return null;
+  var m = /^(?:https?:\/\/)?(?:www\.)?instagram\.com\/([A-Za-z0-9._]{1,30})\/?(?:[?#]\S*)?$/i.exec(value.trim());
+  if (!m) return null;
+  var handle = m[1].toLowerCase();
+  if (IG_RESERVED.indexOf(handle) !== -1 || /^\.|\.\.|\.$/.test(handle)) return null;
+  return 'https://www.instagram.com/' + handle + '/';
 }
 
 function colIndex_(key) {
@@ -280,8 +309,18 @@ function sheet_() {
     return sh;
   }
   if (sh.getLastRow() === 0) { sh.appendRow(headers); sh.setFrozenRows(1); return sh; }
+  if (sh.getMaxColumns() < headers.length) sh.insertColumnsAfter(sh.getMaxColumns(), headers.length - sh.getMaxColumns());
   var existing = sh.getRange(1, 1, 1, headers.length).getValues()[0];
-  for (var i = 0; i < headers.length; i++) if (existing[i] !== headers[i]) return null;
+  // The original columns must match exactly. Columns added later may be missing (blank header): they are added to
+  // the header row only, to the right of the existing data. No existing row or cell is changed.
+  for (var i = 0; i < headers.length; i++) {
+    if (existing[i] === headers[i]) continue;
+    if (i >= BASE_COLUMNS && (existing[i] === '' || existing[i] === undefined)) continue;
+    return null;
+  }
+  var missing = false;
+  for (var j = BASE_COLUMNS; j < headers.length; j++) if (existing[j] !== headers[j]) missing = true;
+  if (missing) sh.getRange(1, BASE_COLUMNS + 1, 1, headers.length - BASE_COLUMNS).setValues([headers.slice(BASE_COLUMNS)]);
   return sh;
 }
 

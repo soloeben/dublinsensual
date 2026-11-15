@@ -1,5 +1,7 @@
 # Connecting the survey to your Google Sheet
 
+> **Guest-dancer question update:** paste the new `Code.gs`, save, then Deploy → Manage deployments → pencil → New version → Deploy (the `/exec` URL stays the same). The first save after that adds three headers, `Q14b_GuestDancer1_Instagram` … `Q14b_GuestDancer3_Instagram`, to the right of the existing columns of `Responses_v2`. Existing rows are not changed. Deploy the website only after this step.
+>
 > **Updating from the first version:** the survey now starts with an emailed 6-digit code, so the script needs a new permission (sending email).
 > 1. Replace all of the script's code with the new `Code.gs`. Save.
 > 2. Run the `authorize` function once from the editor and approve the new permission. (It reads the Sheet and checks your daily mail quota; it sends nothing.)
