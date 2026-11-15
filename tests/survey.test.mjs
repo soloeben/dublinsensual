@@ -165,11 +165,11 @@ test('never overwrites existing data: other tabs untouched, mismatched headers r
 
 test('removed budget options are gone; remaining options unchanged', () => {
   const opts = id => QUESTIONS.find(q => q.id === id).options.map(o => o[0]);
-  assert.deepEqual(opts('pass_budget'), ['70_99', '100_129', '130_159', '160_199', 'no_pass']);
-  assert.deepEqual(opts('total_budget'), ['200_249', '250_299', '300_349', '350_399', '400_449', '450_499', '500_plus', 'no_accom']);
+  assert.deepEqual(opts('pass_budget'), ['100_129', '130_159', '160_199', 'no_pass']);
+  assert.deepEqual(opts('total_budget'), ['160_199', '200_249', '250_299', '300_349', '350_399', '400_449', '450_499', '500_plus', 'no_accom']);
   const { post, verifyEmail } = makeBackend();
   const token = verifyEmail(E);
-  for (const [k, v] of [['pass_budget', 'u70'], ['pass_budget', '200_plus'], ['total_budget', 'u200']])
+  for (const [k, v] of [['pass_budget', '70_99'], ['pass_budget', 'u70'], ['pass_budget', '200_plus'], ['total_budget', 'u200']])
     assert.equal(post(payloadFor(E, token, { [k]: v })).message, 'bad-' + k);
 });
 
