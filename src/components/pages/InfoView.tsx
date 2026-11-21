@@ -7,14 +7,14 @@ import { faqs, infoEntries, infoPage } from "@/content/info";
 export function InfoView() {
   return (
     <>
-      <PageHero eyebrow={infoPage.eyebrow} title={infoPage.title} standfirst={infoPage.standfirst} />
+      <PageHero imageSrc="/images/editorial/community.jpg" eyebrow={infoPage.eyebrow} title={infoPage.title} standfirst={infoPage.standfirst} />
 
       <Section>
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {infoEntries.map((e) => (
-            <Card key={e.id} className="gap-3 p-7">
+            <Card key={e.id} className="min-w-0 gap-3 p-7">
               <Card.Header className="flex-row items-start justify-between gap-4">
-                <Card.Title className="t-display text-2xl">{e.heading}</Card.Title>
+                <Card.Title className="t-display min-w-0 break-words text-xl sm:text-2xl">{e.heading}</Card.Title>
                 <StatusChip status={e.status} />
               </Card.Header>
               <Card.Content>

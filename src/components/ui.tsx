@@ -113,7 +113,7 @@ export const HERO_SETS = {
   plan: "/media/heroes/plan-sunrise-window-0bbc89d3",
 } as const;
 
-/** Page opening: a duotone photograph tinted into the poster palette, with the page title over it. */
+/** Page opening: a full-screen, untinted photograph with the page title over it. */
 export function PageHero({
   eyebrow, title, standfirst, image, imageSrc, children,
 }: {
@@ -126,10 +126,10 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <header className="relative isolate overflow-hidden border-b border-separator">
+    <header className="hero-screen relative isolate flex flex-col overflow-hidden border-b border-separator">
       <div className="smoke absolute inset-0 -z-10" aria-hidden="true" />
       {(image || imageSrc) && (
-        <div className="duotone absolute inset-0 -z-10 opacity-70" aria-hidden="true">
+        <div className="absolute inset-0 -z-10" aria-hidden="true">
           {image ? (
             <HeroPicture base={HERO_SETS[image]} widths={[828, 1280, 1920]} priority className="h-full w-full object-cover" />
           ) : (
@@ -138,7 +138,7 @@ export function PageHero({
           )}
         </div>
       )}
-      <div className="mx-auto flex min-h-[46svh] w-full max-w-6xl flex-col justify-end gap-5 px-5 pb-14 pt-32 sm:px-8 sm:pb-20">
+      <div className="on-photo mx-auto mt-auto flex w-full max-w-6xl flex-col gap-5 px-5 pb-14 pt-16 sm:px-8 sm:pb-20">
         <Eyebrow>{eyebrow}</Eyebrow>
         <h1 className="t-display max-w-4xl text-4xl sm:text-6xl">{title}</h1>
         {standfirst && <p className="t-prose max-w-2xl text-base sm:text-lg">{standfirst}</p>}

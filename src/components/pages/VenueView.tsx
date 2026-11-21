@@ -136,7 +136,7 @@ export function VenueView() {
           <div className="grid grid-cols-2 gap-4">
             {[dublinPhotos.hapenny, dublinPhotos.luas].map((p) => (
               <figure key={p.src} className="flex flex-col gap-2">
-                <div className="duotone relative aspect-[3/4] overflow-hidden rounded-2xl">
+                <div className="relative aspect-[3/4] overflow-hidden rounded-2xl">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" className="h-full w-full object-cover" />
                 </div>

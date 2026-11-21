@@ -57,7 +57,7 @@ export function ArtistsView() {
           {archive.map((a) => (
             <li key={a.name}>
               <Card className="h-full overflow-hidden !p-0">
-                <div className="duotone relative aspect-[4/5] overflow-hidden">
+                <div className="relative aspect-[4/5] overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={a.photo} alt={a.name} loading="lazy" className="h-full w-full object-cover" />
                 </div>

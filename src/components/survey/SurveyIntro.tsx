@@ -12,8 +12,8 @@ const RATES = [
 
 export function SurveyIntro() {
   return (
-    <header className="smoke relative isolate overflow-hidden border-b border-separator">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 pb-16 pt-32 sm:px-8 lg:grid-cols-[1.25fr_.75fr] lg:gap-16">
+    <header className="hero-screen smoke relative isolate flex flex-col justify-center overflow-hidden border-b border-separator">
+      <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 pb-16 pt-16 sm:px-8 lg:grid-cols-[1.25fr_.75fr] lg:gap-16">
         <div className="flex flex-col gap-5">
           <Chip variant="soft" color="accent" className="w-fit uppercase tracking-[0.12em]">
             Proposed concept · Not a confirmed festival · February 2028

@@ -11,7 +11,7 @@ import { hotelGallery, venue } from "@/content/venue";
 /* ------------------------------------------------------------------ Hero */
 export function Hero() {
   return (
-    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden">
+    <section className="hero-screen on-photo relative isolate flex flex-col overflow-hidden">
       <div className="absolute inset-0 -z-10" aria-hidden="true">
         <picture>
           <source media="(max-width: 767px)" type="image/avif" srcSet="/media/heroes/hero_mobile-30be9102-828.avif 828w, /media/heroes/hero_mobile-30be9102-941.avif 941w" sizes="100vw" />
@@ -21,15 +21,13 @@ export function Hero() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/media/heroes/hero_desktop.jpg" alt="" className="h-full w-full object-cover object-[62%_30%]" fetchPriority="high" decoding="async" />
         </picture>
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,15,38,0.55)_0%,rgba(10,15,38,0)_30%,rgba(10,15,38,0.25)_62%,rgba(10,15,38,0.95)_100%)]" />
-        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(10,15,38,0.8)_0%,rgba(10,15,38,0.25)_55%,transparent_80%)] md:block" />
       </div>
 
-      <p className="pt-28 text-center text-[0.8rem] font-light uppercase tracking-[0.7em] text-[#efe7fb] sm:pt-32 sm:text-sm">
+      <p className="pt-10 text-center text-[0.8rem] font-light uppercase tracking-[0.7em] text-[#efe7fb] sm:pt-14 sm:text-sm">
         Stay untamed.
       </p>
 
-      <div className="mx-auto mt-auto flex w-full max-w-6xl flex-col gap-6 px-5 pb-14 pt-24 sm:px-8 sm:pb-20">
+      <div className="mx-auto mt-auto flex w-full max-w-6xl flex-col gap-6 px-5 pb-12 pt-16 sm:px-8 sm:pb-16">
         <div className="flex flex-col gap-3 sm:gap-4">
           <p className="text-[0.78rem] font-light uppercase tracking-[0.42em] text-[#efe7fb] sm:text-lg sm:tracking-[0.5em]">{site.dates}</p>
           <h1 className="t-display text-[2.6rem] sm:text-7xl lg:text-8xl">Dublin Sensual</h1>
@@ -146,7 +144,7 @@ export function Stay() {
   return (
     <Section id="stay" tone="veil">
       <div className="grid items-center gap-12 lg:grid-cols-2">
-        <div className="duotone relative aspect-[4/3] overflow-hidden rounded-3xl">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" className="h-full w-full object-cover" />
         </div>

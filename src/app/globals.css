@@ -119,13 +119,13 @@ body {
     linear-gradient(180deg, #0b1030, #101731 55%, #0a0d24);
 }
 
-/* Duotone: any photo tinted into the poster palette. */
-.duotone { isolation: isolate; background: linear-gradient(160deg, #142454 0%, #5e1f5e 55%, #d24fae 120%); }
-.duotone > img, .duotone > picture > img { mix-blend-mode: luminosity; opacity: 0.85; }
-.duotone::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
-  background: linear-gradient(180deg, rgba(10, 15, 38, 0.15), rgba(10, 15, 38, 0.82));
-}
+/* Page-opening hero: one full screen under the 65px sticky navbar, desktop and mobile.
+   svh keeps it exact when mobile browser toolbars show and hide. */
+.hero-screen { min-height: calc(100vh - 65px); min-height: calc(100svh - 65px); }
+
+/* Photos are shown untouched. Type that sits on a photo is lifted with a text shadow
+   only, so no tint or gradient ever covers the picture. */
+.on-photo { text-shadow: 0 1px 3px rgba(5, 8, 24, 0.7), 0 2px 28px rgba(5, 8, 24, 0.55); }
 
 /* Hairline gradient rule, echoing the poster's soft glow. */
 .rule { height: 1px; border: 0; background: linear-gradient(90deg, transparent, rgba(225, 108, 186, 0.7), transparent); }
