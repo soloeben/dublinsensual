@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import { QUESTIONS, applies, normaliseInstagram } from '../assets/festival-survey-questions.js';
+import { QUESTIONS, applies, normaliseInstagram } from '../src/content/survey-questions.js';
 import { makeBackend } from './harness.mjs';
 
 const first = q => q.options[0][0];

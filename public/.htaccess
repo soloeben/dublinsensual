@@ -1,5 +1,6 @@
 DirectoryIndex index.html
 AddType text/calendar .ics
+ErrorDocument 404 /404.html
 Options -Indexes
 
 <IfModule mod_deflate.c>
@@ -30,4 +31,17 @@ Options -Indexes
   <FilesMatch "\.(html|ics)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
+</IfModule>
+
+# ---- Redirects from the previous site's URLs (Dublin Sensual Festival 2026) ----
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^festival-survey\.html$ /survey/ [R=301,L]
+  RewriteRule ^index\.html$ / [R=301,L]
+  RewriteRule ^tickets\.html$ /passes/ [R=301,L]
+  RewriteRule ^lineup\.html$ /artists/ [R=301,L]
+  RewriteRule ^schedule\.html$ /programme/ [R=301,L]
+  RewriteRule ^venue\.html$ /venue/ [R=301,L]
+  RewriteRule ^faq\.html$ /info/ [R=301,L]
+  RewriteRule ^sponsorship\.html$ /partners/ [R=301,L]
 </IfModule>

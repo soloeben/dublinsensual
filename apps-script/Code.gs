@@ -20,7 +20,7 @@
   var MIN_ELAPSED_MS = 8000;     // faster than this is a bot
   var SKIPPED = 'n/a';           // written when a question did not apply to the respondent
   
-  // Mirrors assets/festival-survey-questions.js. tests/survey.test.mjs fails if they drift.
+  // Mirrors src/content/survey-questions.js. tests/survey.test.mjs fails if they drift.
   var ENUMS = {
     location: ['dublin', 'meath', 'ireland_other', 'outside_ireland'],
     interest: ['yes_definitely', 'yes_probably', 'unsure', 'no_probably', 'no_definitely'],
@@ -55,7 +55,7 @@
   ];
   var BASE_COLUMNS = 23;   // columns that existed before the guest-dancer question
   
-  // Skip rules. Mirrors applies() in assets/festival-survey-questions.js.
+  // Skip rules. Mirrors applies() in src/content/survey-questions.js.
   function applies_(id, a) {
     var stay = a.stay;
     var mayStay = stay === 'all_nights' || stay === 'some_nights' || stay === 'unsure';
@@ -262,7 +262,7 @@
     return out;
   }
   
-  // Mirrors normaliseInstagram() in assets/festival-survey-questions.js.
+  // Mirrors normaliseInstagram() in src/content/survey-questions.js.
   function normaliseInstagram_(value) {
     if (typeof value !== 'string') return null;
     var m = /^(?:https?:\/\/)?(?:www\.)?instagram\.com\/([A-Za-z0-9._]{1,30})\/?(?:[?#]\S*)?$/i.exec(value.trim());

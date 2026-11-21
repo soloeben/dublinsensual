@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@import "@fontsource-variable/open-sans/wght.css";
+@import "@heroui/styles";
+/* Only the Pro component styles this site uses. */
+@import "@heroui-pro/react/css/components/navbar.css";
+@import "@heroui-pro/react/css/components/radio-button-group.css";
+@import "@heroui-pro/react/css/components/checkbox-button-group.css";
+@import "@heroui-pro/react/css/components/number-stepper.css";
+@import "@heroui-pro/react/css/components/timeline.css";
+
+/* ------------------------------------------------------------------
+   Dublin Sensual · Toxicat Edition
+   Palette sampled from the edition poster: deep midnight navy, indigo,
+   a magenta-plum smoke and a hot-pink glow, with pale lavender type.
+   ------------------------------------------------------------------ */
+:root {
+  --night: #0a0f26;
+  --navy: #101731;
+  --indigo: #142454;
+  --cobalt: #012057;
+  --plum: #281739;
+  --purple: #5e1f5e;
+  --magenta: #9a39a2;
+  --orchid: #873c89;
+  --glow: #e16cba;
+  --lavender: #efe7fb;
+  --lavender-dim: #c3b9e0;
+  --font-sans: "Open Sans Variable", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+}
+
+/* HeroUI semantic tokens, mapped onto the poster palette. */
+:root.dark,
+:root[data-theme="dark"] {
+  --background: var(--night);
+  --foreground: var(--lavender);
+  --surface: #151b45;
+  --surface-foreground: var(--lavender);
+  --surface-secondary: #1b2256;
+  --surface-tertiary: #232b66;
+  --overlay: #141a40;
+  --overlay-foreground: var(--lavender);
+  --muted: var(--lavender-dim);
+  --default: #232b66;
+  --default-foreground: var(--lavender);
+  --border: rgba(214, 196, 255, 0.22);
+  --separator: rgba(214, 196, 255, 0.16);
+  --accent: #d24fae;
+  --accent-foreground: #ffffff;
+  --accent-soft: rgba(210, 79, 174, 0.18);
+  --accent-soft-foreground: #f3b6e0;
+  --focus: #f3b6e0;
+  --field-background: #0e1436;
+  --field-foreground: var(--lavender);
+  --field-placeholder: #8d86b8;
+  --field-border: rgba(214, 196, 255, 0.4);
+  --radius: 0.75rem;
+  --link: #f3b6e0;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--night);
+}
+body {
+  min-width: 320px;
+  background:
+    radial-gradient(70rem 40rem at 100% -5%, rgba(1, 32, 87, 0.75), transparent 70%),
+    radial-gradient(55rem 38rem at -10% 35%, rgba(154, 57, 162, 0.22), transparent 70%),
+    radial-gradient(60rem 40rem at 100% 78%, rgba(225, 108, 186, 0.14), transparent 70%),
+    linear-gradient(180deg, #0a0f26 0%, #101731 45%, #0a0d24 100%);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: rgba(225, 108, 186, 0.45); color: #fff; }
+
+@layer components {
+/* Typographic signature from the poster: light, clear display type set against
+   micro-labels tracked far out. */
+.t-display {
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.04;
+  color: var(--lavender);
+  text-wrap: balance;
+}
+.t-title {
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.t-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--lavender-dim);
+}
+.t-prose { color: var(--lavender-dim); line-height: 1.7; font-weight: 400; max-width: 62ch; }
+.t-glow { color: var(--glow); }
+
+/* Poster smoke: layered magenta / violet / cobalt light on navy. */
+.smoke {
+  background:
+    radial-gradient(60% 55% at 82% 42%, rgba(225, 108, 186, 0.5), transparent 72%),
+    radial-gradient(48% 42% at 14% 72%, rgba(154, 35, 119, 0.5), transparent 72%),
+    radial-gradient(70% 55% at 100% 0%, rgba(1, 32, 87, 0.95), transparent 72%),
+    radial-gradient(45% 40% at 40% 20%, rgba(94, 31, 94, 0.45), transparent 72%),
+    linear-gradient(180deg, #0b1030, #101731 55%, #0a0d24);
+}
+
+/* Duotone: any photo tinted into the poster palette. */
+.duotone { isolation: isolate; background: linear-gradient(160deg, #142454 0%, #5e1f5e 55%, #d24fae 120%); }
+.duotone > img, .duotone > picture > img { mix-blend-mode: luminosity; opacity: 0.85; }
+.duotone::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: linear-gradient(180deg, rgba(10, 15, 38, 0.15), rgba(10, 15, 38, 0.82));
+}
+
+/* Hairline gradient rule, echoing the poster's soft glow. */
+.rule { height: 1px; border: 0; background: linear-gradient(90deg, transparent, rgba(225, 108, 186, 0.7), transparent); }
+}
+
+/* Pro CSS sits outside Tailwind's layers, so its rules beat plain utilities; the
+   few places we override a Pro component use Tailwind's important modifier. */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
