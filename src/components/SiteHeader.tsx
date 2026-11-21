@@ -3,7 +3,6 @@
 import { Navbar } from "@heroui-pro/react/navbar";
 import { usePathname } from "next/navigation";
 import { nav } from "@/content/site";
-import { ButtonLink } from "@/components/ui";
 
 export function SiteHeader() {
   const pathname = usePathname() ?? "/";
@@ -24,16 +23,13 @@ export function SiteHeader() {
           </a>
         </Navbar.Brand>
         <Navbar.Content className="!hidden lg:!flex">
-          {nav.filter((n) => n.href !== "/").map((item) => (
+          {nav.map((item) => (
             <Navbar.Item key={item.href} href={item.href} isCurrent={isCurrent(item.href)} className="text-[0.72rem] font-medium uppercase tracking-[0.22em]">
               {item.label}
             </Navbar.Item>
           ))}
         </Navbar.Content>
         <Navbar.Spacer />
-        <Navbar.Content>
-          <ButtonLink href="/survey/" size="sm" className="!hidden sm:!inline-flex">Take the survey</ButtonLink>
-        </Navbar.Content>
       </Navbar.Header>
       <Navbar.Menu>
         {nav.map((item) => (
@@ -41,9 +37,6 @@ export function SiteHeader() {
             {item.label}
           </Navbar.MenuItem>
         ))}
-        <Navbar.MenuItem href="/survey/" isCurrent={isCurrent("/survey/")} className="uppercase tracking-[0.22em] text-[#f3b6e0]">
-          Take the survey
-        </Navbar.MenuItem>
       </Navbar.Menu>
     </Navbar>
   );

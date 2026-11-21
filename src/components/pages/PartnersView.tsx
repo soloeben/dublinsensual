@@ -9,7 +9,8 @@ export function PartnersView() {
   return (
     <>
       <PageHero
-        imageSrc="/images/editorial/friends.jpg"
+        imageSrc="/media/heroes/partners-desktop.webp"
+        imageSrcMobile="/media/heroes/partners-mobile.webp"
         eyebrow="Partners"
         title="Partner with the Toxicat Edition"
         standfirst="Dublin Sensual and Toxicat bring dancers together for one residential weekend. Each partnership is built around the real format, your objectives and what the team can confidently deliver."

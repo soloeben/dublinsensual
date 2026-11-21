@@ -11,36 +11,29 @@ import { hotelGallery, venue } from "@/content/venue";
 /* ------------------------------------------------------------------ Hero */
 export function Hero() {
   return (
-    <section className="hero-screen on-photo relative isolate flex flex-col overflow-hidden">
+    <section className="hero-screen relative isolate flex flex-col overflow-hidden">
       <div className="absolute inset-0 -z-10" aria-hidden="true">
-        <picture>
-          <source media="(max-width: 767px)" type="image/avif" srcSet="/media/heroes/hero_mobile-30be9102-828.avif 828w, /media/heroes/hero_mobile-30be9102-941.avif 941w" sizes="100vw" />
-          <source media="(max-width: 767px)" type="image/webp" srcSet="/media/heroes/hero_mobile-30be9102-828.webp 828w, /media/heroes/hero_mobile-30be9102-941.webp 941w" sizes="100vw" />
-          <source type="image/avif" srcSet="/media/heroes/hero_desktop-de138721-828.avif 828w, /media/heroes/hero_desktop-de138721-1280.avif 1280w, /media/heroes/hero_desktop-de138721-1672.avif 1672w" sizes="100vw" />
-          <source type="image/webp" srcSet="/media/heroes/hero_desktop-de138721-828.webp 828w, /media/heroes/hero_desktop-de138721-1280.webp 1280w, /media/heroes/hero_desktop-de138721-1672.webp 1672w" sizes="100vw" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/media/heroes/hero_desktop.jpg" alt="" className="h-full w-full object-cover object-[62%_30%]" fetchPriority="high" decoding="async" />
-        </picture>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/media/heroes/home.jpg" alt="" className="h-full w-full object-cover object-[50%_30%]" fetchPriority="high" decoding="async" />
       </div>
 
-      <p className="pt-10 text-center text-[0.8rem] font-light uppercase tracking-[0.7em] text-[#efe7fb] sm:pt-14 sm:text-sm">
-        Stay untamed.
-      </p>
-
-      <div className="mx-auto mt-auto flex w-full max-w-6xl flex-col gap-6 px-5 pb-12 pt-16 sm:px-8 sm:pb-16">
-        <div className="flex flex-col gap-3 sm:gap-4">
-          <p className="text-[0.78rem] font-light uppercase tracking-[0.42em] text-[#efe7fb] sm:text-lg sm:tracking-[0.5em]">{site.dates}</p>
-          <h1 className="t-display text-[2.6rem] sm:text-7xl lg:text-8xl">Dublin Sensual</h1>
-          <p className="text-[0.72rem] font-medium uppercase tracking-[0.6em] text-[#e16cba] sm:text-base">{site.edition}</p>
-        </div>
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="text-[#efe7fb]">
-            <p className="text-sm font-light uppercase tracking-[0.3em] sm:text-base">{site.venueName}</p>
-            <p className="mt-1 text-[0.68rem] font-light uppercase tracking-[0.3em] text-[#c3b9e0]">{site.place}</p>
+      <div className="mx-auto mt-auto w-full max-w-6xl px-4 pb-6 pt-16 sm:px-8 sm:pb-10">
+        <div className="caption-plate flex flex-col gap-5 sm:w-fit sm:max-w-2xl">
+          <div className="flex flex-col gap-3 sm:gap-4">
+            <p className="t-eyebrow !text-[#e16cba]">Stay untamed.</p>
+            <p className="text-[0.78rem] font-light uppercase tracking-[0.42em] text-[#efe7fb] sm:text-lg sm:tracking-[0.5em]">{site.dates}</p>
+            <h1 className="t-display text-[2.2rem] sm:text-6xl lg:text-7xl">Dublin Sensual</h1>
+            <p className="text-[0.72rem] font-medium uppercase tracking-[0.6em] text-[#e16cba] sm:text-base">{site.edition}</p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <ButtonLink href="/survey/">Take the survey</ButtonLink>
-            <ButtonLink href="/plan/" variant="outline">Plan your trip</ButtonLink>
+          <div className="flex flex-wrap items-end justify-between gap-5">
+            <div className="text-[#efe7fb]">
+              <p className="text-sm font-light uppercase tracking-[0.3em] sm:text-base">{site.venueName}</p>
+              <p className="mt-1 text-[0.68rem] font-light uppercase tracking-[0.3em] text-[#c3b9e0]">{site.place}</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <ButtonLink href="/programme/">See the programme</ButtonLink>
+              <ButtonLink href="/plan/" variant="outline">Plan your trip</ButtonLink>
+            </div>
           </div>
         </div>
       </div>
@@ -198,22 +191,6 @@ export function PassesTeaser() {
         ))}
       </div>
       <div className="mt-8"><ButtonLink href="/passes/" variant="ghost">How passes will work →</ButtonLink></div>
-    </Section>
-  );
-}
-
-/* ---------------------------------------------------------- Survey band */
-export function SurveyBand() {
-  return (
-    <Section id="survey-cta" className="!py-16 sm:!py-24">
-      <div className="smoke relative overflow-hidden rounded-[2rem] border border-white/10 px-7 py-14 text-center sm:px-16 sm:py-20">
-        <Eyebrow className="mb-5">Help us shape it</Eyebrow>
-        <h2 className="t-display mx-auto max-w-3xl text-3xl sm:text-5xl">Would you join a full dance weekend in one hotel?</h2>
-        <p className="t-prose mx-auto mt-6 max-w-xl">
-          A five-minute survey. Tell us where you would travel from, how you would stay and what would make it worth coming.
-        </p>
-        <div className="mt-9 flex justify-center"><ButtonLink href="/survey/">Take the survey</ButtonLink></div>
-      </div>
     </Section>
   );
 }

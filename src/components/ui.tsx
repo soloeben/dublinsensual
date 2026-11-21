@@ -108,14 +108,12 @@ export function HeroPicture({
 
 export const HERO_SETS = {
   artists: "/media/heroes/artists-ballroom-couples-975a310f",
-  programme: "/media/heroes/programme-social-dance-72b1bb05",
   passes: "/media/heroes/passes-dancers-feet-f3e4cb6c",
-  plan: "/media/heroes/plan-sunrise-window-0bbc89d3",
 } as const;
 
 /** Page opening: a full-screen, untinted photograph with the page title over it. */
 export function PageHero({
-  eyebrow, title, standfirst, image, imageSrc, children,
+  eyebrow, title, standfirst, image, imageSrc, imageSrcMobile, children,
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -123,6 +121,8 @@ export function PageHero({
   image?: keyof typeof HERO_SETS;
   /** A single image file, for pages that use a photo outside the pre-built hero sets. */
   imageSrc?: string;
+  /** Optional portrait crop served to phones (under 768px) in place of imageSrc. */
+  imageSrcMobile?: string;
   children?: ReactNode;
 }) {
   return (
@@ -133,16 +133,21 @@ export function PageHero({
           {image ? (
             <HeroPicture base={HERO_SETS[image]} widths={[828, 1280, 1920]} priority className="h-full w-full object-cover" />
           ) : (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={imageSrc} alt="" className="h-full w-full object-cover" decoding="async" />
+            <picture>
+              {imageSrcMobile && <source media="(max-width: 767px)" srcSet={imageSrcMobile} />}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={imageSrc} alt="" className="h-full w-full object-cover" decoding="async" />
+            </picture>
           )}
         </div>
       )}
-      <div className="on-photo mx-auto mt-auto flex w-full max-w-6xl flex-col gap-5 px-5 pb-14 pt-16 sm:px-8 sm:pb-20">
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="t-display max-w-4xl text-4xl sm:text-6xl">{title}</h1>
-        {standfirst && <p className="t-prose max-w-2xl text-base sm:text-lg">{standfirst}</p>}
-        {children}
+      <div className="mx-auto mt-auto w-full max-w-6xl px-4 pb-6 pt-16 sm:px-8 sm:pb-10">
+        <div className="caption-plate flex flex-col gap-3 sm:w-fit sm:max-w-2xl">
+          <Eyebrow>{eyebrow}</Eyebrow>
+          <h1 className="t-display text-3xl sm:text-5xl">{title}</h1>
+          {standfirst && <p className="t-prose text-sm sm:text-base">{standfirst}</p>}
+          {children}
+        </div>
       </div>
     </header>
   );

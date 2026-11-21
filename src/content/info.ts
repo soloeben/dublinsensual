@@ -41,8 +41,8 @@ export const faqs: readonly Faq[] = [
   { q: "What is the Toxicat Edition?", a: "Dublin Sensual and Toxicat are joining forces. The Toxicat Edition is a partnership weekend that brings Dublin Sensual's community and Toxicat's late-night, floor-first approach together under one roof.", status: "confirmed" },
   { q: "When and where is it?", a: "11 to 14 February 2028 at CityNorth Hotel & Conference Centre, Gormanston, Co. Meath, 20 km north of Dublin Airport.", status: "confirmed" },
   { q: "Who is teaching or performing?", a: "Nobody has been announced. Artists and DJs are published as they are signed, not before.", status: "tbc" },
-  { q: "How much is a pass, and when do they go on sale?", a: "No price has been set and no release date has been fixed. Sales are not open, and this site cannot take payment. The survey helps us decide what works for dancers.", status: "tbc" },
-  { q: "Do I have to stay at the hotel?", a: "No. The festival is built around staying together, but you can attend and travel home or stay nearby. The survey asks what you would prefer.", status: "provisional" },
+  { q: "How much is a pass, and when do they go on sale?", a: "No price has been set and no release date has been fixed. Sales are not open, and this site cannot take payment.", status: "tbc" },
+  { q: "Do I have to stay at the hotel?", a: "No. The festival is built around staying together, but you can attend and travel home or stay nearby.", status: "provisional" },
   { q: "Is this part of a qualifier or a wider competition circuit?", a: "No qualifier or competition affiliation has been agreed. Any such status would be stated here explicitly, with the governing body named.", status: "tbc" },
   { q: "How large is the event?", a: "It is planned as a focused residential weekend rather than a mass-capacity festival. The exact capacity is not published.", status: "provisional" },
 ];

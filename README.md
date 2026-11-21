@@ -52,7 +52,7 @@ important modifier (`!flex-row`). Custom classes in `globals.css` live in `@laye
 
 ## Survey
 
-`/survey/` is the same flow as before (email, emailed code, questions, submit) and the same Apps Script endpoint.
+`/survey/` is deliberately **not linked anywhere on the site** (no nav, footer or page links, not in the sitemap, disallowed in `robots.txt`). Share the direct link only with the people you want to answer. It is the same flow as before (email, emailed code, questions, submit) and the same Apps Script endpoint.
 Questions and skip rules are in `src/content/survey-questions.js`, which `tests/survey.test.mjs` checks against
 `apps-script/Code.gs`. Storage keys are unchanged, so people who started the old survey keep their draft.
 Add `?mock` to the URL to test without sending anything (code `123456`; `@used.test` emails count as already answered).
@@ -68,4 +68,5 @@ Add `?mock` to the URL to test without sending anything (code `123456`; `@used.t
 1. Get written permission from CityNorth Hotel to use its photography (`src/content/venue.ts`, `hotelGallery`).
 2. Confirm dates, venue, passes and prices, then flip each item's status in `src/content/`.
 3. Add privacy and terms pages and link them in the footer.
-4. Replace `public/media/poster-toxicat-edition.jpg` with a 1200×630 share image if you want a landscape preview.
+4. Hero photos (`public/media/heroes/`): home, programme, plan and info are Dublin Sensual event photos from its Facebook page; the partners hero is the toxicat.club homepage hero. Confirm you hold the rights to use them.
+5. Replace `public/media/poster-toxicat-edition.jpg` with a 1200×630 share image if you want a landscape preview.

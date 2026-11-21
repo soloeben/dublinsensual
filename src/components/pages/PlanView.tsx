@@ -11,7 +11,7 @@ export function PlanView() {
   return (
     <>
       <PageHero
-        image="plan"
+        imageSrc="/media/heroes/plan.jpg"
         eyebrow="Plan"
         title="Plan your trip"
         standfirst="Where you will stay, how to get there, and what the weekend is likely to cost you, alone or as a group."
@@ -65,7 +65,6 @@ export function PlanView() {
         </div>
         <div className="mt-10 flex flex-wrap gap-3">
           <ButtonLink href="/venue/" variant="secondary">See the venue</ButtonLink>
-          <ButtonLink href="/survey/" variant="ghost">Take the survey</ButtonLink>
         </div>
       </Section>
     </>

@@ -34,5 +34,5 @@ export const passesPage = {
   standfirst: "Two pass types are planned. Neither is on sale yet, and no price has been set.",
   salesNotice: "Pass sales are not open and this site cannot take payment.",
   salesDetail:
-    "Prices, release dates and the number of passes at each stage have not been decided. The survey is how you tell us what would work for you.",
+    "Prices, release dates and the number of passes at each stage have not been decided.",
 } as const;

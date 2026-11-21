@@ -1,7 +1,7 @@
 "use client";
 
 import { Card, Chip, Link } from "@heroui/react";
-import { PageHero, Section, SectionHead, ButtonLink } from "@/components/ui";
+import { PageHero, Section, SectionHead } from "@/components/ui";
 import { SealedFrame } from "@/components/Sealed";
 import { archive, artistSlots, artistsPage, guestSlotCount, headline } from "@/content/artists";
 
@@ -70,7 +70,6 @@ export function ArtistsView() {
             </li>
           ))}
         </ul>
-        <div className="mt-12"><ButtonLink href="/survey/" variant="outline">Tell us who you want to see</ButtonLink></div>
       </Section>
     </>
   );

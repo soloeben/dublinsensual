@@ -8,7 +8,7 @@ import { nights, pillars, programmePage } from "@/content/programme";
 export function ProgrammeView() {
   return (
     <>
-      <PageHero image="programme" eyebrow={programmePage.eyebrow} title={programmePage.title} standfirst={programmePage.standfirst} />
+      <PageHero imageSrc="/media/heroes/programme.jpg" eyebrow={programmePage.eyebrow} title={programmePage.title} standfirst={programmePage.standfirst} />
 
       <Section className="!pb-4">
         <Alert status="warning">

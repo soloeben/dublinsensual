@@ -1,4 +1,4 @@
-import { Hero, Nights, Partnership, PartnersRow, PassesTeaser, Pillars, Stay, SurveyBand } from "@/components/home/HomeSections";
+import { Hero, Nights, Partnership, PartnersRow, PassesTeaser, Pillars, Stay } from "@/components/home/HomeSections";
 
 export default function HomePage() {
   return (
@@ -9,7 +9,6 @@ export default function HomePage() {
       <Nights />
       <Stay />
       <PassesTeaser />
-      <SurveyBand />
       <PartnersRow />
     </>
   );

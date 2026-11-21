@@ -38,8 +38,7 @@ export function PassesView() {
           ))}
         </div>
         <div className="mt-10 flex flex-wrap gap-3">
-          <ButtonLink href="/survey/">Tell us what you would pay</ButtonLink>
-          <ButtonLink href="/plan/" variant="outline">Estimate your budget</ButtonLink>
+          <ButtonLink href="/plan/">Estimate your budget</ButtonLink>
         </div>
       </Section>
 

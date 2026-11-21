@@ -7,7 +7,7 @@ import { faqs, infoEntries, infoPage } from "@/content/info";
 export function InfoView() {
   return (
     <>
-      <PageHero imageSrc="/images/editorial/community.jpg" eyebrow={infoPage.eyebrow} title={infoPage.title} standfirst={infoPage.standfirst} />
+      <PageHero imageSrc="/media/heroes/info.jpg" eyebrow={infoPage.eyebrow} title={infoPage.title} standfirst={infoPage.standfirst} />
 
       <Section>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">

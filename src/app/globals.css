@@ -123,9 +123,17 @@ body {
    svh keeps it exact when mobile browser toolbars show and hide. */
 .hero-screen { min-height: calc(100vh - 65px); min-height: calc(100svh - 65px); }
 
-/* Photos are shown untouched. Type that sits on a photo is lifted with a text shadow
-   only, so no tint or gradient ever covers the picture. */
-.on-photo { text-shadow: 0 1px 3px rgba(5, 8, 24, 0.7), 0 2px 28px rgba(5, 8, 24, 0.55); }
+/* Photos are shown untouched: nothing is tinted or layered over them. The words that
+   sit on a photo live on a small solid caption plate instead. */
+.caption-plate {
+  background: rgba(10, 15, 38, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(214, 196, 255, 0.18);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+}
+@media (min-width: 640px) { .caption-plate { padding: 1.75rem 2rem; border-radius: 1.5rem; } }
 
 /* Hairline gradient rule, echoing the poster's soft glow. */
 .rule { height: 1px; border: 0; background: linear-gradient(90deg, transparent, rgba(225, 108, 186, 0.7), transparent); }

@@ -19,7 +19,6 @@ export function SiteFooter() {
           {nav.map((n) => (
             <Link key={n.href} href={n.href} className="w-fit text-sm text-[#c3b9e0] no-underline hover:text-white">{n.label}</Link>
           ))}
-          <Link href="/survey/" className="w-fit text-sm text-[#f3b6e0] no-underline hover:text-white">Festival survey</Link>
         </nav>
 
         <div className="flex flex-col gap-3 text-sm">
