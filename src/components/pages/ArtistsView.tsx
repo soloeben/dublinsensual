@@ -3,6 +3,7 @@
 import { Card, Chip, Link } from "@heroui/react";
 import { PageHero, Section, SectionHead } from "@/components/ui";
 import { SealedFrame } from "@/components/Sealed";
+import { ToxicatBanner } from "@/components/ToxicatBanner";
 import { archive, artistSlots, artistsPage, guestSlotCount, headline } from "@/content/artists";
 
 export function ArtistsView() {
@@ -34,6 +35,10 @@ export function ArtistsView() {
             <li key={a.id}><SealedFrame label={a.label} role={a.role} aspect={a.role === "DJ" ? "aspect-square" : "aspect-[3/4]"} /></li>
           ))}
         </ul>
+      </Section>
+
+      <Section className="!py-12 sm:!py-16">
+        <ToxicatBanner />
       </Section>
 
       <Section>

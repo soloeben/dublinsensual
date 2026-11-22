@@ -131,23 +131,23 @@ export function PageHero({
       {(image || imageSrc) && (
         <div className="absolute inset-0 -z-10" aria-hidden="true">
           {image ? (
-            <HeroPicture base={HERO_SETS[image]} widths={[828, 1280, 1920]} priority className="h-full w-full object-cover" />
+            <HeroPicture base={HERO_SETS[image]} widths={[828, 1280, 1920]} priority className="h-full w-full object-cover object-top" />
           ) : (
             <picture>
               {imageSrcMobile && <source media="(max-width: 767px)" srcSet={imageSrcMobile} />}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={imageSrc} alt="" className="h-full w-full object-cover" decoding="async" />
+              <img src={imageSrc} alt="" className="h-full w-full object-cover object-top" decoding="async" />
             </picture>
           )}
+          {/* Brand tint, 20%: just enough to keep the type readable. */}
+          <div className="absolute inset-0 bg-[#5e1f5e]/20" />
         </div>
       )}
-      <div className="mx-auto mt-auto w-full max-w-6xl px-4 pb-6 pt-16 sm:px-8 sm:pb-10">
-        <div className="caption-plate flex flex-col gap-3 sm:w-fit sm:max-w-2xl">
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <h1 className="t-display text-3xl sm:text-5xl">{title}</h1>
-          {standfirst && <p className="t-prose text-sm sm:text-base">{standfirst}</p>}
-          {children}
-        </div>
+      <div className="on-photo mx-auto mt-auto flex w-full max-w-6xl flex-col gap-4 px-5 pb-12 pt-16 sm:px-8 sm:pb-16">
+        <Eyebrow>{eyebrow}</Eyebrow>
+        <h1 className="t-display max-w-4xl text-4xl sm:text-6xl">{title}</h1>
+        {standfirst && <p className="t-prose max-w-2xl text-base sm:text-lg">{standfirst}</p>}
+        {children}
       </div>
     </header>
   );

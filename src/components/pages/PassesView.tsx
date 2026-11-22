@@ -1,6 +1,7 @@
 "use client";
 
 import { Alert, Card } from "@heroui/react";
+import { ToxicatBanner } from "@/components/ToxicatBanner";
 import { ButtonLink, PageHero, Section, SectionHead, StatusChip } from "@/components/ui";
 import { passes, passesPage } from "@/content/passes";
 import { partnerSlots, partnersNotice } from "@/content/partners";
@@ -40,6 +41,10 @@ export function PassesView() {
         <div className="mt-10 flex flex-wrap gap-3">
           <ButtonLink href="/plan/">Estimate your budget</ButtonLink>
         </div>
+      </Section>
+
+      <Section className="!py-10 sm:!py-14">
+        <ToxicatBanner variant="strip" />
       </Section>
 
       <Section tone="veil">
